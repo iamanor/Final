@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Affordable Housing in Chicago</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <style>
+        #dot-density-map, #choropleth-map { height: 500px; }
+        .legend { background: white; padding: 10px; line-height: 22px; }
+        .legend i { display: inline-block; width: 15px; height: 15px; margin-right: 6px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <span class="navbar-brand">Chicago Housing</span>
+            <div class="nav">
+                <a class="nav-link text-white" href="#overview">Overview</a>
+                <a class="nav-link text-white" href="#maps">Maps &amp; Data</a>
+                <a class="nav-link text-white" href="#results">Results &amp; Discussion</a>
+            </div>
+        </div>
+    </nav>
+    <main class="container py-4">
+        <h1 class="mb-4">The Availability of Affordable Housing in the City of Chicago</h1>
+        <section id="overview" class="mb-5">
+            <h2 class="mt-4">Overview</h2>
+                <p>The challenges of maintaining state affordable homes that were started since the 1930s resulted at the United States government adopting a new approach to providing low-income homes. The federal policy shifted from public to private-public arrangements with both profit and non-profit companies to build and manage social welfare housing across the USA. Most of the projects stated between the 1960s and 1970s were later hit by other set of challenges like weak management resulting at severe deterioration with some becoming hiding places for criminals; the Cabrini Green in Chicago was an example. By the 1980s, subsidies of housing programs began to expire which resulted at a higher rate of deterioration and the unfair conversion of most of those units out of the low-income bracket. ( https://www.jchs.harvard.edu)</p>
+            <h3 class="mt-4">Introduction</h3>
+                <p>Throughout the state of Illinois, the effects of this shortage due to other factors and the legacy of conversions into more expensive units has been the bases for the huge shortages in affordable housing availability across all the seventeen congressional districts with the most urbanized areas like the City of Chicago as one of the worse hit cities. A report by housingactionil.org in 2025 states that 442902 extremely low-income rental households live in the state of Illinois but only 149135 affordable rental homes are available to them. Another data from the national low-income housing coalition presents the shortages across all the seventeen congressional districts in Illinois as shown in the table below</p>
+                <p class="fw-bold mb-2">Table 1. Affordable housing shortages by Illinois congressional district</p>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm text-center">
+                    <thead class="table-dark">
+                        <tr>
+                        <th>District</th>
+                        <th>Shortage</th>
+                        <th>District</th>
+                        <th>Shortage</th>
+                        <th>District</th>
+                        <th>Shortage</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                        <td>1</td>
+                        <td>27,919</td>
+                        <td>7</td>
+                        <td>36,535</td>
+                        <td>13</td>
+                        <td>25,337</td>
+                        </tr>
+                        <tr>
+                        <td>2</td>
+                        <td>24,232</td>
+                        <td>8</td>
+                        <td>10,534</td>
+                        <td>14</td>
+                        <td>11,917</td>
+                        </tr>
+                        <tr>
+                        <td>3</td>
+                        <td>18,833</td>
+                        <td>9</td>
+                        <td>20,271</td>
+                        <td>15</td>
+                        <td>7,614</td>
+                        </tr>
+                        <tr>
+                        <td>4</td>
+                        <td>17,179</td>
+                        <td>10</td>
+                        <td>11,220</td>
+                        <td>16</td>
+                        <td>9,126</td>
+                        </tr>
+                        <tr>
+                        <td>5</td>
+                        <td>15,328</td>
+                        <td>11</td>
+                        <td>9,307</td>
+                        <td>17</td>
+                        <td>23,378</td>
+                        </tr>
+                        <tr>
+                        <td>6</td>
+                        <td>10,235</td>
+                        <td>12</td>
+                        <td>10,133</td>
+                        <td></td>
+                        <td></td>
+                        </tr>
+                    </tbody>
+                    </table>
+                </div>
+                <p>From both data, the total number of low-income housing shortage is about 290000 homes needed for qualified applicants across the state of Illinois whiles the Chicago area alone has a shortage of 225000. The data for this study is based on the city of Chicago which contains most of the congressional districts with the highest population and demand for affordable housing. This project focuses on data from the city of Chicago shapefiles on affordable housing availability which will be processed by using interactive maps for visualization.</p>
+            <h3 class="mt-4">Objectives</h3>
+                <ol>
+                    <li>To illustrate the locations of all lost/converted affordable homes in Chicago</li>
+                    <li>Demonstrate with maps how affordable homes are distributed across the city of Chicago</li>
+                    <li>Determine at least 2 factors that affected the distribution of all affordable homes in Chicago.</li>
+                </ol>
+            <h3 class="mt-4">Methods</h3>
+                <p>Demonstrate the locations and distribution of affordable housing units across the city using graduating symbols for easy visualization (MAP 1) with data from the city of Chicago shapefiles.</p>
+                <p>Represent this same data from the City of Chicago shapefiles with a choropleth map for alternate visualization.</p>
+                <p>The maps will have popups and pictures for better interactions and clearer visualization.</p>
+            <h3 class="mt-4">Discussion of Findings</h3>
+                <p>Briefly discuss and suggest at least a measure that will help reduce the affordable housing shortage gap in Chicago.</p>
+                <p>The case of Chicago is summarized as having only 31 affordable homes for every 100 qualified applicants</p>
+                <figure class="mb-4">
+                    <img src="images/chicago-housing.png" class="img-fluid border rounded">
+                    <figcaption class="figure-caption mt-2">Figure 1. Chicago Sun-Times article excerpt, March 6, 2026.</figcaption>
+                </figure>
+        </section>
+        <section id="maps" class="mb-5">
+            <h2>Maps and Data</h2>
+            <h3 class="mt-4">CSV Data</h3>
+                <figure class="mb-4">
+                    <img src="images/csv-data.png" class="img-fluid border rounded">
+                    <figcaption class="figure-caption mt-2">Figure 2. Affordable housing CSV data.</figcaption>
+                </figure>
+                <h3 class="mt-4">Portion of Data in GeoJSON</h3>
+                <figure class="mb-4">
+                    <img src="images/geojson-data.png" class="img-fluid border rounded">
+                    <figcaption class="figure-caption mt-2">Figure 3. Affordable housing data in GeoJSON format.</figcaption>
+                </figure>
+            <h3 class="mt-4">Map 1: Dot Density Map</h3>
+                <p>Each dot shows one listed housing location, not one housing unit. Click a dot for property details. Dots can overlap.</p>
+                <div id="dot-density-map" class="border rounded mb-2"></div>
+                <p id="dot-density-map-status" class="text-secondary mb-4"></p>
+            <h3 class="mt-4">Map 2: Choropleth Map</h3>
+                <p>Community areas are shaded by the total number of reported affordable housing units. Click an area for details, or turn on housing markers using the layer control.</p>
+                <div id="choropleth-map" class="border rounded mb-2"></div>
+                <p id="choropleth-map-status" class="text-secondary mb-4"></p>
+        </section>
+        <section id="results" class="mb-5">
+            <h2 class="mt-4">Results and Discussion</h2>
+                <p>From both maps, the locations of all affordable homes in Chicago are seen and the popups and markers give the number of units available for each community. Communities with fewer units can be easily visualized. There is no available data on the number of converted /lost low-income homes but the two major factors contributing to the huge gap are lack of investment into building new affordable homes and the shrinking/conversion of the few old low-income homes. Other factors include population increase, migration, location of homes and job availability.</p>
+                <p>Most jobs for the low-income earners are located far away from the city so commuting to work daily is difficult making it a trap for people to drift into drugs and other social vices. One family low-income gets packed with family and friends which puts undue pressure on amenities, increased water and light bills leading to difficulties in management. Lights are cut off and some of these homes end up becoming safe havens for criminals.</p>
+                <p>The city may close the building and opt for redevelopment with private investors whose target is the profit. The cost of building without any realistic long-term subsidies makes the new/redeveloped homes more expensive and out of the low-income bracket. The Cabrini Green in Chicago was an example of the loss of affordable homes in Chicago.</p>
+            <h3 class="mt-4">The Cabrini Green in 1999</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <figure class="mb-4">
+                            <img src="images/cabrini-green-demolition.png" class="img-fluid border rounded">
+                        </figure>
+                    </div>
+                    <div class="col-md-6">
+                        <figure class="mb-4">
+                            <img src="images/cabrini-green.png" class="img-fluid border rounded">
+                        </figure>
+                    </div>
+                </div>
+                <p>Another observation is the concentration of the few available low-income homes around some small parts of the city especially parts of the south and the western sides. This implies that most of the people suffering from the shortages are Hispanics and the African Americans. There should be a state policy to build affordable homes close to jobs especially at the suburbs. Urban planners and real estate developers may need to promote the building of affordable homes in the new urban areas/suburbs which may help to reduce the deficit and encourage some qualified low- income home applicants to move to the suburbs.</p>
+            <h3 class="mt-4">References</h3>
+                <ul>
+                <li>https://share.google/XYKEEokGGz6K51nKr</li>
+                <li>en.uslowcosthousing.com</li>
+                <li>www.publicrecordsdata.us</li>
+                <li>Chicago.suntimes.com</li>
+                <li>Housingactionil.org</li>
+                <li>Housingstudies.org</li>
+                <li>www.uslowcosthousing.com</li>
+                <li>www.publicrecordsdata.us</li>
+                <li>metroplanning.org</li>
+                <li>https://www.jchs.harvard.edu)</li>
+                </ul>
+        </section>
+    </main>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="data.js"></script>
+    <script src="dot-density.js"></script>
+    <script src="choropleth.js"></script>
+</body>
+</html>
